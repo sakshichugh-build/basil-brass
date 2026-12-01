@@ -20,7 +20,7 @@ export async function createRun(ev: RosterEvent, guests: RosterGuest[], warnings
   return getDb().tx(async (q) => {
     const [run] = await q.query<Run>(
       `INSERT INTO runs (id, event_id, event_name, venue_capacity, host_email, reminder_gap_min, window_min, t0, closes_at, warnings, created_at)
-       VALUES ($1::uuid,$2,$3,$4::int,$5,$6::int,$7::int,$8::timestamptz,$9::timestamptz,$10::jsonb,$8::timestamptz) RETURNING *`,
+       VALUES ($1::uuid,$2,$3,$4::int,$5,$6::int,$7::int,$8::timestamptz,$9::timestamptz,$10::text::jsonb,$8::timestamptz) RETURNING *`,
       [runId, ev.event_id, ev.event_name, ev.venue_capacity, ev.host_email, ev.reminder_gap_minutes, ev.rsvp_window_minutes,
         t0.toISOString(), closes.toISOString(), JSON.stringify(warnings)]);
 
@@ -52,7 +52,7 @@ export async function createRun(ev: RosterEvent, guests: RosterGuest[], warnings
 /** Log a rejected upload and (if there is a usable host email) email the host. Returns whether the host email went out. */
 export async function rejectRoster(eventId: string | null, hostEmail: string | null, errors: RosterError[]): Promise<boolean> {
   const db = getDb();
-  await db.query(`INSERT INTO rejections (event_id, host_email, errors) VALUES ($1,$2,$3::jsonb)`, [eventId, hostEmail, JSON.stringify(errors)]).catch((e) => console.error('rejection log failed', e));
+  await db.query(`INSERT INTO rejections (event_id, host_email, errors) VALUES ($1,$2,$3::text::jsonb)`, [eventId, hostEmail, JSON.stringify(errors)]).catch((e) => console.error('rejection log failed', e));
   if (!hostEmail) return false;
   try {
     const m = mail.rejected(eventId, errors.map(formatError));

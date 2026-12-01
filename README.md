@@ -2,7 +2,7 @@
 
 Upload one Excel roster per event. The app emails guests, reads their replies, chases the silent ones, seats people by rules, and emails the host one `[EV-01] Final headcount`. It never contacts the caterer.
 
-**Live app:** _add your Vercel URL here_ · Template: `/BasilBrass_Input_Template.xlsx`
+**Live app:** https://basil-brass-seven.vercel.app · Template: `/BasilBrass_Input_Template.xlsx`
 
 ![Component map](component_map.png)
 
@@ -20,7 +20,7 @@ Upload one Excel roster per event. The app emails guests, reads their replies, c
 6. **Backup scheduler**: `vercel.json` has a daily cron (sends `Authorization: Bearer $CRON_SECRET` automatically). Also add a free [cron-job.org](https://cron-job.org) job: `GET https://<app>/api/tick?key=<CRON_SECRET>` every minute.
 
 ### Env vars
-`DATABASE_URL`, `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-2.5-flash`), `QSTASH_TOKEN`, `QSTASH_CURRENT_SIGNING_KEY`, `QSTASH_NEXT_SIGNING_KEY`, `APP_BASE_URL`, `CRON_SECRET`, `ADMIN_KEY`, `MAIL_MODE` (`live`|`mock`), `SEND_CONFIRMATIONS` (default true). See `.env.example`.
+`DATABASE_URL`, `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-3.8-flash`), `QSTASH_TOKEN`, `QSTASH_CURRENT_SIGNING_KEY`, `QSTASH_NEXT_SIGNING_KEY`, `APP_BASE_URL`, `CRON_SECRET`, `ADMIN_KEY`, `MAIL_MODE` (`live`|`mock`), `SEND_CONFIRMATIONS` (default true). See `.env.example`.
 
 ## Run & test
 ```bash

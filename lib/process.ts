@@ -8,7 +8,7 @@ import type { Guest, Message, Run } from './types';
 
 const COLUMNS: Record<string, string> = {
   state: '', plus_ones: '::int', yes_at: '::timestamptz', do_not_email: '::boolean', clarification_sent: '::boolean',
-  dietary: '::jsonb', last_reply_at: '::timestamptz',
+  dietary: '::text::jsonb', last_reply_at: '::timestamptz',
 };
 
 export async function updateGuest(q: Queryable, id: string, patch: GuestPatch) {
@@ -70,7 +70,7 @@ export async function processPending(opts: { runId?: string; forceFallback?: boo
       const done = await db.tx(async (q) => {
         // Claim the reply; a concurrent worker that got here first makes this a no-op (no double counting).
         const claimed = await q.query(
-          `UPDATE messages SET status='processed', ai_input=$2::jsonb, ai_output=$3::jsonb, error=NULL WHERE id=$1 AND status='queued' RETURNING id`,
+          `UPDATE messages SET status='processed', ai_input=$2::text::jsonb, ai_output=$3::text::jsonb, error=NULL WHERE id=$1 AND status='queued' RETURNING id`,
           [m.id, JSON.stringify({ source: outcome.source, input: outcome.input ?? null }), JSON.stringify({ result: outcome.result, raw: outcome.output ?? null })]);
         if (!claimed.length) return false;
         await updateGuest(q, guest.id, patch);

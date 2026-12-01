@@ -6,3 +6,6 @@ node_modules
 next-env.d.ts
 .vercel
 BRIEF.md
+.env*
+smoke-test.xlsx
+smoke-test-2.xlsx

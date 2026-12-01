@@ -9,7 +9,7 @@ const schema = z
     GMAIL_USER: blank,
     GMAIL_APP_PASSWORD: blank,
     GEMINI_API_KEY: blank,
-    GEMINI_MODEL: blank.transform((v) => v ?? 'gemini-2.5-flash'),
+    GEMINI_MODEL: blank.transform((v) => v ?? 'gemini-3.8-flash'),
     QSTASH_TOKEN: blank,
     QSTASH_CURRENT_SIGNING_KEY: blank,
     QSTASH_NEXT_SIGNING_KEY: blank,
