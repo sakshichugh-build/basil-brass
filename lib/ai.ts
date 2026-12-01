@@ -1,4 +1,4 @@
-import { GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import { z } from 'zod';
 import { env } from './env';
 import { cleanDiets } from './dietary';
@@ -96,7 +96,8 @@ ${ctx.reply.slice(0, 3000)}
       systemInstruction: SYSTEM,
       temperature: 0,
       responseMimeType: 'application/json',
-      httpOptions: { timeout: 15000 },
+      httpOptions: { timeout: 25000 },
+      thinkingConfig: { thinkingLevel: ThinkingLevel.LOW }, // classification needs little reasoning; default thinking timed out
       responseSchema: {
         type: Type.OBJECT,
         properties: {
@@ -113,7 +114,7 @@ ${ctx.reply.slice(0, 3000)}
     },
   });
   let timer: ReturnType<typeof setTimeout>;
-  const timeout = new Promise<never>((_, rej) => { timer = setTimeout(() => rej(new AiUnavailable('Gemini timeout')), 15000); });
+  const timeout = new Promise<never>((_, rej) => { timer = setTimeout(() => rej(new AiUnavailable('Gemini timeout')), 25000); });
   try {
     const res = await Promise.race([call, timeout]);
     let parsed: unknown;
