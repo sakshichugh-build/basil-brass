@@ -81,7 +81,7 @@ export async function drainOutbox(opts: { max?: number; delayMs?: number } = {})
         res.ignored++;
         continue;
       }
-      await sendMail({ to: m.to_email!, subject: m.subject!, text: m.body!, messageId: m.message_id!, replyTo: m.reply_to });
+      await sendMail({ to: m.to_email!, subject: m.subject!, text: m.body!, messageId: m.message_id!, replyTo: m.reply_to, kind: m.kind });
       await db.query(`UPDATE messages SET status='sent', sent_at=$2::timestamptz, error=NULL WHERE id=$1`, [m.id, now().toISOString()]);
       res.sent++;
       if (opts.delayMs) await new Promise((r) => setTimeout(r, opts.delayMs));

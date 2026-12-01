@@ -1,8 +1,9 @@
 import nodemailer, { type Transporter } from 'nodemailer';
 import { env } from './env';
+import { hasHtml, renderHtml } from './emailHtml';
 
 export interface OutMail {
-  to: string; subject: string; text: string; messageId: string; replyTo?: string | null;
+  to: string; subject: string; text: string; messageId: string; replyTo?: string | null; kind?: string;
 }
 
 let transport: Transporter | null = null;
@@ -24,6 +25,7 @@ export async function sendMail(m: OutMail): Promise<void> {
   if (env().MAIL_MODE === 'mock') return;
   await getTransport().sendMail({
     from: fromAddress(), to: m.to, subject: m.subject, text: m.text, messageId: m.messageId,
+    ...(m.kind && hasHtml(m.kind) ? { html: renderHtml(m.kind, m.text) } : {}),
     ...(m.replyTo ? { replyTo: m.replyTo } : {}),
   });
 }

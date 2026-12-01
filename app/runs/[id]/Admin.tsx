@@ -18,7 +18,7 @@ export default function Admin({ runId, adminKey, guests }: { runId: string; admi
   }
 
   return (
-    <div className="card">
+    <div className="panel">
       <strong>Demo controls</strong>
       <div className="row" style={{ marginTop: 8 }}>
         <select value={guestId} onChange={(e) => setGuestId(e.target.value)} aria-label="Guest">{guests.map((g) => <option key={g}>{g}</option>)}</select>
