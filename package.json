@@ -1,0 +1,38 @@
+{
+  "name": "basil-brass-rsvp",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "fixtures": "tsx scripts/make-fixtures.ts",
+    "eval:replies": "tsx scripts/eval-replies.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@upstash/qstash": "^2.13.0",
+    "imapflow": "^2.12.2",
+    "mailparser": "^3.15.0",
+    "next": "^16.4.6",
+    "nodemailer": "^10.6.1",
+    "postgres": "^4.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@types/mailparser": "^3.9.0",
+    "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
